@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: triorra_db
+      POSTGRES_USER: triorra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-triorra_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - triorra_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U triorra -d triorra_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql://triorra:${POSTGRES_PASSWORD:-triorra_dev_password}@postgres:5432/triorra_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@triorra-placeholder.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMeBeforeLaunch#2026}
+      CORS_ORIGINS: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    ports:
+      - "8000:8000"
+    volumes:
+      - triorra_uploads:/app/uploads
+
+volumes:
+  triorra_pgdata:
+  triorra_uploads:

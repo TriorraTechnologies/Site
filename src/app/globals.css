@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7fb;
+    --bg-elevated: #ffffff;
+    --text-primary: #0b1220;
+    --text-secondary: #475569;
+    --border-subtle: rgba(11, 18, 32, 0.09);
+  }
+
+  .dark {
+    --bg-primary: #0b1220;
+    --bg-secondary: #101b35;
+    --bg-elevated: #111d38;
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.25);
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-midnight/[0.08] bg-white shadow-card transition-all duration-300 dark:border-white/[0.09] dark:bg-navy/70 dark:shadow-none;
+  }
+
+  .surface-glass {
+    @apply border border-white/15 bg-navy/70 backdrop-blur-md;
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-electric via-cyan-400 to-electric bg-clip-text text-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
