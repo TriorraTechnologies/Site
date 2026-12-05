@@ -10,32 +10,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: "#101B35",
-        abyss: "#0B1220",
-        navy: "#101B35",
-        electric: "#2563EB",
-        silver: "#C5CEDA",
+        // Refined Charcoal, Warm Ivory & Architectural Cobalt system derived from TRIORRA mark
+        abyss: "#111318",
+        midnight: "#171A21",
+        navy: "#1C2029",
+        ivory: "#F7F6F2",
+        stone: "#EFEDE7",
+        electric: "#1B56D9",
+        silver: "#B8BFC9",
         cyan: {
-          DEFAULT: "#00D4FF",
-          400: "#00D4FF",
-          500: "#00B8E6",
+          DEFAULT: "#0EA5C6",
+          400: "#0EA5C6",
+          500: "#0B8CA8",
         },
-        softgray: "#F5F7FB",
+        softgray: "#EFEDE7",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Sora", "Inter", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 40px -10px rgba(37, 99, 235, 0.4)",
-        "glow-cyan": "0 0 36px -10px rgba(0, 212, 255, 0.35)",
-        card: "0 1px 3px 0 rgba(16, 27, 53, 0.06), 0 12px 32px -12px rgba(16, 27, 53, 0.08)",
+        glow: "0 10px 30px -12px rgba(27, 86, 217, 0.25)",
+        "glow-cyan": "0 10px 28px -12px rgba(14, 165, 198, 0.22)",
+        card: "0 1px 2px 0 rgba(17, 19, 24, 0.04), 0 8px 24px -12px rgba(17, 19, 24, 0.06)",
       },
       backgroundImage: {
         "grid-dark":
-          "linear-gradient(to right, rgba(197,206,218,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(197,206,218,0.06) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(247,246,242,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(247,246,242,0.03) 1px, transparent 1px)",
         "grid-light":
-          "linear-gradient(to right, rgba(16,27,53,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,27,53,0.045) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(17,19,24,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,19,24,0.035) 1px, transparent 1px)",
       },
     },
   },

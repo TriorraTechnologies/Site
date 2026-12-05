@@ -29,33 +29,25 @@ export default async function AboutPage() {
   return (
     <>
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-midnight py-20 text-white sm:py-24">
-        <div
-          className="absolute inset-0 bg-grid-dark bg-[size:36px_36px] opacity-60"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -top-32 right-1/4 h-80 w-80 rounded-full bg-electric/20 blur-[110px]"
-          aria-hidden="true"
-        />
-        <div className="container-page relative z-10 grid items-center gap-12 lg:grid-cols-12">
+      <section className="bg-abyss py-20 text-ivory sm:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">
                 About {company.companyName}
               </p>
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+              <h1 className="editorial-display mt-4 font-display text-4xl font-bold text-ivory sm:text-6xl lg:leading-[1.06]">
                 {company.tagline}
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-silver/90 sm:text-lg">
                 {ABOUT_CONTENT.intro}
               </p>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="flex justify-center lg:col-span-4">
-            <div className="surface-glass flex flex-col items-center rounded-3xl p-8 text-center shadow-glow-cyan">
+            <div className="flex flex-col items-center border border-ivory/15 bg-midnight p-10 text-center">
               <TriorraMark size={84} />
-              <p className="mt-4 font-display text-sm font-bold tracking-[0.16em] text-white">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-silver">
                 THREE MINDS &bull; ONE VISION
               </p>
             </div>

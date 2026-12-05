@@ -1,28 +1,61 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import React, { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { TriorraMark } from "@/components/brand/TriorraLogo";
 
+const TRIAD_VALUES = [
+  {
+    id: "design",
+    title: "Design",
+    subtitle: "UI/UX & Brand Craft",
+    detail: "Thoughtful, responsive interfaces crafted around your brand and users.",
+    accent: "#0EA5C6",
+  },
+  {
+    id: "engineering",
+    title: "Engineering",
+    subtitle: "Web, Apps & Systems",
+    detail: "Fast, reliable websites, custom software, and scalable cloud backends.",
+    accent: "#1B56D9",
+  },
+  {
+    id: "growth",
+    title: "Delivery",
+    subtitle: "Speed & Long-Term Value",
+    detail: "SEO-ready, maintainable digital products built to launch cleanly and grow.",
+    accent: "#B8BFC9",
+  },
+] as const;
+
 /**
- * Interactive 3D-perspective geometric triad / node mesh using #2563EB, #00D4FF,
- * and #C5CEDA lines representing Three Minds uniting around One Vision.
+ * Restrained architectural triad geometry representing Three Minds uniting
+ * around One Vision, anchored by the official TRIORRA mark and three core values.
  */
 export function HeroGeometricVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
-    stiffness: 160,
-    damping: 22,
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
+    stiffness: 140,
+    damping: 24,
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
-    stiffness: 160,
-    damping: 22,
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 140,
+    damping: 24,
   });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -36,168 +69,214 @@ export function HeroGeometricVisual() {
     mouseY.set(0);
   };
 
+  const activeValue = TRIAD_VALUES[activeIndex];
+
   return (
-    <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center select-none"
-      style={{ perspective: 1100 }}
-      aria-hidden="true"
-    >
-      {/* Subtle Electric Blue & Cyan glow */}
-      <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-electric/30 via-cyan-400/20 to-transparent blur-3xl" />
-
-      <motion.div
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative flex h-full w-full items-center justify-center"
+    <div className="mx-auto flex w-full max-w-[440px] flex-col items-center select-none">
+      <div
+        ref={containerRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative flex aspect-square w-full items-center justify-center"
+        style={{ perspective: 1200 }}
       >
-        {/* Outer rotating precision ring */}
-        <motion.svg
-          viewBox="0 0 420 420"
-          className="absolute inset-0 h-full w-full"
-          style={{ transform: "translateZ(-24px)" }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 64, repeat: Infinity, ease: "linear" }}
-        >
-          <circle
-            cx="210"
-            cy="210"
-            r="192"
-            fill="none"
-            stroke="url(#triad-ring-grad)"
-            strokeWidth="1.2"
-            strokeDasharray="6 10"
-          />
-          <circle
-            cx="210"
-            cy="210"
-            r="168"
-            fill="none"
-            stroke="rgba(197, 206, 218, 0.16)"
-            strokeWidth="1"
-          />
-          <defs>
-            <linearGradient id="triad-ring-grad" x1="0" y1="0" x2="420" y2="420">
-              <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.65" />
-              <stop offset="50%" stopColor="#2563EB" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#C5CEDA" stopOpacity="0.45" />
-            </linearGradient>
-          </defs>
-        </motion.svg>
-
-        {/* Counter-rotating orbital nodes */}
-        <motion.svg
-          viewBox="0 0 420 420"
-          className="absolute inset-0 h-full w-full"
-          style={{ transform: "translateZ(10px)" }}
-          animate={{ rotate: -360 }}
-          transition={{ duration: 92, repeat: Infinity, ease: "linear" }}
-        >
-          <circle
-            cx="210"
-            cy="210"
-            r="146"
-            fill="none"
-            stroke="rgba(197, 206, 218, 0.18)"
-            strokeWidth="1"
-          />
-          <circle cx="210" cy="64" r="5" fill="#00D4FF" />
-          <circle cx="336" cy="283" r="5" fill="#2563EB" />
-          <circle cx="84" cy="283" r="5" fill="#C5CEDA" />
-        </motion.svg>
-
-        {/* Architectural Triad Node Mesh */}
-        <svg
-          viewBox="0 0 420 420"
-          className="relative z-10 h-full w-full"
-          style={{ transform: "translateZ(26px)" }}
-        >
-          <defs>
-            <linearGradient id="triad-stroke" x1="80" y1="70" x2="340" y2="330" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00D4FF" />
-              <stop offset="50%" stopColor="#2563EB" />
-              <stop offset="100%" stopColor="#C5CEDA" />
-            </linearGradient>
-          </defs>
-
-          {/* Outer structural metallic silver triangle */}
-          <polygon
-            points="210,56 350,298 70,298"
-            fill="none"
-            stroke="rgba(197, 206, 218, 0.28)"
-            strokeWidth="1"
-          />
-
-          {/* Three faceted planes meeting at core */}
-          <polygon points="210,72 332,286 210,210" fill="rgba(0, 212, 255, 0.08)" />
-          <polygon points="332,286 88,286 210,210" fill="rgba(37, 99, 235, 0.12)" />
-          <polygon points="88,286 210,72 210,210" fill="rgba(197, 206, 218, 0.05)" />
-
-          {/* Primary triad connecting the three pillars */}
-          <motion.polygon
-            points="210,72 332,286 88,286"
-            fill="none"
-            stroke="url(#triad-stroke)"
-            strokeWidth="1.8"
-            initial={{ pathLength: 0, opacity: 0.4 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-          />
-
-          {/* Converging vectors to center core */}
-          <line x1="210" y1="72" x2="210" y2="210" stroke="#00D4FF" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="4 4" />
-          <line x1="332" y1="286" x2="210" y2="210" stroke="#2563EB" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="4 4" />
-          <line x1="88" y1="286" x2="210" y2="210" stroke="#C5CEDA" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="4 4" />
-
-          {/* Vertex nodes */}
-          <circle cx="210" cy="72" r="5" fill="#00D4FF" />
-          <circle cx="332" cy="286" r="5" fill="#2563EB" />
-          <circle cx="88" cy="286" r="5" fill="#C5CEDA" />
-        </svg>
-
-        {/* Center Unified Core */}
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          style={{ transform: "translateZ(50px)" }}
-          className="surface-glass absolute z-20 flex h-28 w-28 items-center justify-center rounded-3xl border border-silver/25 shadow-glow-cyan"
+          style={
+            prefersReduced
+              ? undefined
+              : { rotateX, rotateY, transformStyle: "preserve-3d" }
+          }
+          className="relative flex h-full w-full items-center justify-center"
         >
-          <TriorraMark size={64} />
-        </motion.div>
+          <svg
+            viewBox="0 0 420 420"
+            className="relative z-10 h-full w-full"
+            style={{ transform: "translateZ(20px)" }}
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id="triad-stroke"
+                x1="80"
+                y1="70"
+                x2="340"
+                y2="330"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#0EA5C6" />
+                <stop offset="55%" stopColor="#1B56D9" />
+                <stop offset="100%" stopColor="#B8BFC9" />
+              </linearGradient>
+            </defs>
 
-        {/* Three Pillar Labels */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          style={{ transform: "translateZ(64px)" }}
-          className="surface-glass absolute top-4 left-1/2 z-20 -translate-x-1/2 rounded-full border border-cyan-400/30 px-3.5 py-1.5 text-[11px] font-semibold tracking-widest text-cyan-400 shadow-lg"
-        >
-          01. INTELLIGENCE
-        </motion.div>
+            {/* Subtle outer architectural circle */}
+            <circle
+              cx="210"
+              cy="210"
+              r="168"
+              fill="none"
+              stroke="rgba(247, 246, 242, 0.08)"
+              strokeWidth="1"
+            />
 
-        <motion.div
-          initial={{ opacity: 0, x: -8 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.42, duration: 0.5 }}
-          style={{ transform: "translateZ(64px)" }}
-          className="surface-glass absolute bottom-12 left-0 z-20 rounded-full border border-silver/25 px-3.5 py-1.5 text-[11px] font-semibold tracking-widest text-white shadow-lg sm:left-2"
-        >
-          02. PRECISION
-        </motion.div>
+            {/* Outer structural hairline triangle */}
+            <polygon
+              points="210,70 334,284 86,284"
+              fill="none"
+              stroke="rgba(184, 191, 201, 0.18)"
+              strokeWidth="1"
+            />
 
-        <motion.div
-          initial={{ opacity: 0, x: 8 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.54, duration: 0.5 }}
-          style={{ transform: "translateZ(64px)" }}
-          className="surface-glass absolute bottom-12 right-0 z-20 rounded-full border border-electric/40 px-3.5 py-1.5 text-[11px] font-semibold tracking-widest text-white shadow-lg sm:right-2"
-        >
-          03. VELOCITY
+            {/* Subtle faceted planes */}
+            <polygon points="210,88 318,272 210,210" fill="rgba(14, 165, 198, 0.05)" />
+            <polygon points="318,272 102,272 210,210" fill="rgba(27, 86, 217, 0.07)" />
+            <polygon points="102,272 210,88 210,210" fill="rgba(247, 246, 242, 0.025)" />
+
+            {/* Primary triad connecting the three pillars */}
+            <motion.polygon
+              points="210,88 318,272 102,272"
+              fill="none"
+              stroke="url(#triad-stroke)"
+              strokeWidth="1.75"
+              initial={prefersReduced ? undefined : { pathLength: 0, opacity: 0.35 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            />
+
+            {/* Converging axis lines */}
+            <line
+              x1="210"
+              y1="88"
+              x2="210"
+              y2="210"
+              stroke="rgba(14, 165, 198, 0.35)"
+              strokeWidth="1"
+            />
+            <line
+              x1="318"
+              y1="272"
+              x2="210"
+              y2="210"
+              stroke="rgba(27, 86, 217, 0.4)"
+              strokeWidth="1"
+            />
+            <line
+              x1="102"
+              y1="272"
+              x2="210"
+              y2="210"
+              stroke="rgba(184, 191, 201, 0.3)"
+              strokeWidth="1"
+            />
+
+            {/* Vertex Nodes */}
+            <circle
+              cx="210"
+              cy="88"
+              r={activeIndex === 0 ? 7.5 : 5.5}
+              fill="#111318"
+              stroke="#0EA5C6"
+              strokeWidth="2"
+            />
+            <circle
+              cx="318"
+              cy="272"
+              r={activeIndex === 1 ? 7.5 : 5.5}
+              fill="#111318"
+              stroke="#1B56D9"
+              strokeWidth="2"
+            />
+            <circle
+              cx="102"
+              cy="272"
+              r={activeIndex === 2 ? 7.5 : 5.5}
+              fill="#111318"
+              stroke="#B8BFC9"
+              strokeWidth="2"
+            />
+
+            {/* Center Core */}
+            <circle
+              cx="210"
+              cy="210"
+              r="32"
+              fill="#171A21"
+              stroke="rgba(247, 246, 242, 0.14)"
+              strokeWidth="1"
+            />
+          </svg>
+
+          {/* Centered Official Brand Mark */}
+          <div
+            className="pointer-events-none absolute z-20 flex items-center justify-center"
+            style={{ transform: "translateZ(36px)" }}
+          >
+            <TriorraMark size={36} />
+          </div>
+
+          {/* Vertex 1: Design (Top) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActiveIndex(0)}
+            onClick={() => setActiveIndex(0)}
+            className={`absolute left-1/2 top-4 z-30 -translate-x-1/2 px-2 py-1 text-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 ${
+              activeIndex === 0 ? "text-cyan-400" : "text-ivory/80 hover:text-cyan-400"
+            }`}
+            style={{ transform: "translate(-50%, 0) translateZ(42px)" }}
+          >
+            <span className="block font-display text-xs font-bold tracking-wide sm:text-[13px]">
+              Design
+            </span>
+            <span className="block text-[10px] font-medium text-silver/65">
+              UI/UX &amp; Brand Craft
+            </span>
+          </button>
+
+          {/* Vertex 2: Engineering (Bottom Right) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActiveIndex(1)}
+            onClick={() => setActiveIndex(1)}
+            className={`absolute bottom-12 right-5 z-30 px-2 py-1 text-right transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 sm:bottom-14 sm:right-7 ${
+              activeIndex === 1 ? "text-ivory" : "text-ivory/75 hover:text-ivory"
+            }`}
+            style={{ transform: "translateZ(42px)" }}
+          >
+            <span className="block font-display text-xs font-bold tracking-wide sm:text-[13px]">
+              Engineering
+            </span>
+            <span className="block text-[10px] font-medium text-silver/65">
+              Web, Apps &amp; Systems
+            </span>
+          </button>
+
+          {/* Vertex 3: Delivery (Bottom Left) */}
+          <button
+            type="button"
+            onMouseEnter={() => setActiveIndex(2)}
+            onClick={() => setActiveIndex(2)}
+            className={`absolute bottom-12 left-5 z-30 px-2 py-1 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 sm:bottom-14 sm:left-7 ${
+              activeIndex === 2 ? "text-ivory" : "text-ivory/75 hover:text-ivory"
+            }`}
+            style={{ transform: "translateZ(42px)" }}
+          >
+            <span className="block font-display text-xs font-bold tracking-wide sm:text-[13px]">
+              Delivery
+            </span>
+            <span className="block text-[10px] font-medium text-silver/65">
+              Speed &amp; Long-Term Value
+            </span>
+          </button>
         </motion.div>
-      </motion.div>
+      </div>
+
+      {/* Subtle Active Value Caption */}
+      <div className="mt-1 w-full border-t border-ivory/10 pt-3 text-center">
+        <p className="text-xs leading-relaxed text-silver/80">
+          <span className="font-semibold text-ivory">{activeValue.title}:</span>{" "}
+          {activeValue.detail}
+        </p>
+      </div>
     </div>
   );
 }

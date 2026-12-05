@@ -4,25 +4,29 @@
 
 @layer base {
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f7fb;
+    --bg-primary: #f7f6f2;
+    --bg-secondary: #efede7;
     --bg-elevated: #ffffff;
-    --text-primary: #0b1220;
-    --text-secondary: #475569;
-    --border-subtle: rgba(11, 18, 32, 0.09);
+    --text-primary: #111318;
+    --text-secondary: #4b5563;
+    --border-subtle: rgba(17, 19, 24, 0.1);
+    --hairline: rgba(17, 19, 24, 0.1);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark {
-    --bg-primary: #0b1220;
-    --bg-secondary: #101b35;
-    --bg-elevated: #111d38;
-    --text-primary: #ffffff;
-    --text-secondary: #94a3b8;
-    --border-subtle: rgba(255, 255, 255, 0.09);
+    --bg-primary: #111318;
+    --bg-secondary: #171a21;
+    --bg-elevated: #1c2029;
+    --text-primary: #f7f6f2;
+    --text-secondary: #a1a8b5;
+    --border-subtle: rgba(247, 246, 242, 0.1);
+    --hairline: rgba(247, 246, 242, 0.1);
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -31,29 +35,52 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.25);
+    background-color: rgba(27, 86, 217, 0.2);
     color: inherit;
   }
 }
 
 @layer utilities {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
   }
 
   .surface-card {
-    @apply rounded-2xl border border-midnight/[0.08] bg-white shadow-card transition-all duration-300 dark:border-white/[0.09] dark:bg-navy/70 dark:shadow-none;
+    @apply rounded-lg border border-abyss/[0.1] bg-white shadow-card transition-colors duration-300 dark:border-ivory/[0.1] dark:bg-midnight dark:shadow-none;
+  }
+
+  .surface-architectural {
+    @apply border border-abyss/[0.1] bg-white transition-colors duration-300 dark:border-ivory/[0.1] dark:bg-midnight;
   }
 
   .surface-glass {
-    @apply border border-white/15 bg-navy/70 backdrop-blur-md;
+    @apply border border-ivory/15 bg-midnight/85 backdrop-blur-md;
   }
 
+  /* Restrained solid accent instead of generic AI gradient text */
   .text-gradient-brand {
-    @apply bg-gradient-to-r from-electric via-cyan-400 to-electric bg-clip-text text-transparent;
+    @apply text-electric dark:text-cyan-400;
+  }
+
+  .editorial-display {
+    letter-spacing: -0.03em;
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .hairline-x {
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
   }
 }
 

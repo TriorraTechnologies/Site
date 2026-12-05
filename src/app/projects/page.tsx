@@ -17,23 +17,15 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-midnight py-20 text-white sm:py-24">
-        <div
-          className="absolute inset-0 bg-grid-dark bg-[size:36px_36px] opacity-60"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-28 right-1/4 h-72 w-72 rounded-full bg-cyan-400/15 blur-[110px]"
-          aria-hidden="true"
-        />
-        <div className="container-page relative z-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+      <section className="bg-abyss py-20 text-ivory sm:py-24">
+        <div className="container-page">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">
             Engineering Portfolio
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="editorial-display mt-4 max-w-4xl font-display text-4xl font-bold text-ivory sm:text-6xl">
             Demonstration Systems &amp; Technical Blueprints
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-silver/90 sm:text-lg">
             Filter our reference builds across AI, SaaS, web, mobile, and automation
             to examine how TRIORRA structures software from database to interface.
           </p>

@@ -20,23 +20,15 @@ export default async function ServicesPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-midnight py-20 text-white sm:py-24">
-        <div
-          className="absolute inset-0 bg-grid-dark bg-[size:36px_36px] opacity-60"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -top-32 left-1/3 h-80 w-80 rounded-full bg-electric/20 blur-[120px]"
-          aria-hidden="true"
-        />
-        <div className="container-page relative z-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+      <section className="bg-abyss py-20 text-ivory sm:py-24">
+        <div className="container-page">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">
             Our Services
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="editorial-display mt-4 max-w-4xl font-display text-4xl font-bold text-ivory sm:text-6xl">
             End-to-End Engineering Across AI, Software, Cloud &amp; Automation
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-silver/90 sm:text-lg">
             Eight specialized service practices engineered to take ambitious concepts from
             technical architecture to production deployment.
           </p>
@@ -44,13 +36,13 @@ export default async function ServicesPage() {
           {/* Quick Anchor Navigation */}
           <nav
             aria-label="Service Categories"
-            className="mt-8 flex flex-wrap gap-2.5"
+            className="mt-10 flex flex-wrap gap-2 border-t border-ivory/10 pt-6"
           >
             {services.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.slug}`}
-                className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-400"
+                className="rounded-full border border-ivory/15 px-4 py-2 text-xs font-medium text-silver transition-colors hover:border-cyan-400 hover:text-cyan-400"
               >
                 {service.shortLabel}
               </a>

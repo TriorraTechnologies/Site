@@ -12,6 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransitionShell } from "@/components/layout/PageTransitionShell";
 import { SiteLoader } from "@/components/layout/SiteLoader";
+import { ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import { SITE_CONFIG } from "@/lib/data/site";
 
 export const metadata: Metadata = {
@@ -81,11 +82,12 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-electric focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-electric focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
         <ThemeProvider>
+          <ScrollProgressBar />
           <SiteLoader />
           <Navbar />
           <PageTransitionShell>{children}</PageTransitionShell>

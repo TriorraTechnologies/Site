@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIORRA TECHNOLOGIES — HTML Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#101B35",
+            abyss: "#0B1220",
+            navy: "#101B35",
+            electric: "#2563EB",
+            silver: "#C5CEDA",
+            cyan: {
+              DEFAULT: "#00D4FF",
+              400: "#00D4FF",
+              500: "#00B8E6",
+            },
+            softgray: "#F5F7FB",
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Sora", "Inter", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            glow: "0 0 40px -10px rgba(37, 99, 235, 0.4)",
+            "glow-cyan": "0 0 36px -10px rgba(0, 212, 255, 0.35)",
+            card: "0 1px 3px 0 rgba(16, 27, 53, 0.06), 0 12px 32px -12px rgba(16, 27, 53, 0.08)",
+          },
+          backgroundImage: {
+            "grid-dark":
+              "linear-gradient(to right, rgba(197,206,218,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(197,206,218,0.06) 1px, transparent 1px)",
+            "grid-light":
+              "linear-gradient(to right, rgba(16,27,53,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,27,53,0.045) 1px, transparent 1px)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --text-primary: #0b1220;
+    }
+    html.dark {
+      --bg-primary: #0b1220;
+      --text-primary: #ffffff;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .container-page {
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      max-width: 80rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .container-page {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .container-page {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+    .surface-glass {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: rgba(16, 27, 53, 0.7);
+      backdrop-filter: blur(12px);
+    }
+    .text-gradient-brand {
+      background: linear-gradient(to right, #2563eb, #00d4ff, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 64s linear infinite;
+      transform-origin: center;
+    }
+    .spin-reverse {
+      animation: spinReverse 92s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col font-sans antialiased selection:bg-electric/25">
+  <!-- PROTOTYPE BANNER -->
+  <div class="border-b border-cyan-400/20 bg-abyss px-4 py-1.5 text-center text-[11px] font-medium text-silver">
+    <span class="mr-2 inline-block rounded bg-cyan-400/15 px-2 py-0.5 font-semibold uppercase tracking-wider text-cyan-400">
+      HTML Prototype
+    </span>
+    Interactive static prototype of the <strong class="text-white">TRIORRA TECHNOLOGIES</strong> web platform (Home, 8 Services, 6 Portfolio Blueprints, Tech Stack, Founders &amp; Contact).
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-50 w-full border-b border-silver/20 bg-white/90 backdrop-blur-md transition-all duration-300 dark:border-white/[0.08] dark:bg-midnight/95"
+  >
+    <div class="container-page flex items-center justify-between py-3.5">
+      <!-- Brand Lockup -->
+      <a href="#top" class="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric" aria-label="TRIORRA TECHNOLOGIES Home">
+        <svg viewBox="0 0 44 44" class="h-10 w-10 shrink-0" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00D4FF" />
+              <stop offset="55%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#101B35" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="40" height="40" rx="10" fill="#101B35" stroke="url(#logo-grad)" stroke-width="1.5" />
+          <polygon points="22,8 35,31 9,31" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="22" cy="8" r="2.6" fill="#00D4FF" />
+          <circle cx="35" cy="31" r="2.6" fill="#2563EB" />
+          <circle cx="9" cy="31" r="2.6" fill="#C5CEDA" />
+          <circle cx="22" cy="22" r="3" fill="#00D4FF" />
+        </svg>
+        <div class="leading-none">
+          <span class="block font-display text-lg font-extrabold tracking-tight text-midnight dark:text-white">
+            TRIORRA
+          </span>
+          <span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-electric dark:text-cyan-400">
+            Technologies
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 lg:flex">
+        <a href="#services" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">Services</a>
+        <a href="#about" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">About</a>
+        <a href="#solutions" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">Solutions</a>
+        <a href="#process" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">Process</a>
+        <a href="#technologies" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">Tech Stack</a>
+        <a href="#contact" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-midnight dark:text-silver dark:hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="hidden items-center gap-3 lg:flex">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-silver/40 bg-softgray text-midnight transition-colors hover:border-electric/60 dark:border-silver/20 dark:bg-navy dark:text-cyan-400"
+        >
+          <!-- Sun / Moon swapped by JS -->
+          <svg id="icon-sun" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-full bg-electric px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-600 hover:shadow-[0_0_24px_-4px_rgba(0,212,255,0.65)]"
+        >
+          Start a Project
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <button
+          id="theme-toggle-mobile"
+          type="button"
+          aria-label="Toggle color theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-silver/40 bg-softgray text-midnight dark:border-silver/20 dark:bg-navy dark:text-cyan-400"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+          </svg>
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-silver/40 bg-softgray text-midnight dark:border-silver/20 dark:bg-navy dark:text-white"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-silver/25 bg-white px-5 py-4 dark:border-white/[0.08] dark:bg-midnight lg:hidden">
+      <nav class="flex flex-col gap-1">
+        <a href="#services" class="mobile-link rounded-xl px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-softgray dark:text-silver dark:hover:bg-white/5">Services</a>
+        <a href="#about" class="mobile-link rounded-xl px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-softgray dark:text-silver dark:hover:bg-white/5">About</a>
+        <a href="#solutions" class="mobile-link rounded-xl px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-softgray dark:text-silver dark:hover:bg-white/5">Solutions</a>
+        <a href="#process" class="mobile-link rounded-xl px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-softgray dark:text-silver dark:hover:bg-white/5">Process</a>
+        <a href="#technologies" class="mobile-link rounded-xl px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-softgray dark:text-silver dark:hover:bg-white/5">Tech Stack</a>
+        <a href="#contact" class="mobile-link mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- 1. HERO SECTION (Midnight Navy #101B35) -->
+    <section class="relative overflow-hidden bg-midnight py-20 text-white sm:py-24 lg:py-28">
+      <div class="absolute inset-0 bg-grid-dark bg-[size:40px_40px] opacity-70" aria-hidden="true"></div>
+      <div class="absolute -top-40 left-1/4 h-[460px] w-[460px] rounded-full bg-electric/25 blur-[130px]" aria-hidden="true"></div>
+      <div class="absolute -bottom-32 right-1/6 h-[360px] w-[360px] rounded-full bg-cyan-400/15 blur-[110px]" aria-hidden="true"></div>
+
+      <div class="container-page relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-silver/25 bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-cyan-400 backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+            Three Minds. One Vision. Infinite Possibilities.
+          </div>
+
+          <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+            Engineering Intelligent Systems for the
+            <span class="text-gradient-brand">Next Era of Enterprise.</span>
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-silver sm:text-lg">
+            We unite applied artificial intelligence, machine learning, and full-cycle software
+            engineering to architect resilient, scalable systems for global enterprises.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-xl bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-blue-500 hover:shadow-[0_0_28px_-4px_rgba(0,212,255,0.65)]"
+            >
+              Book a Consultation
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="#services"
+              class="inline-flex items-center gap-2 rounded-xl border border-silver/40 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400 hover:bg-white/[0.08]"
+            >
+              Explore Capabilities
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Geometric Triad Visual -->
+        <div class="lg:col-span-5">
+          <div
+            id="hero-triad-stage"
+            class="relative mx-auto flex aspect-square w-full max-w-[460px] select-none items-center justify-center"
+            style="perspective: 1100px"
+            aria-hidden="true"
+          >
+            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-electric/30 via-cyan-400/20 to-transparent blur-3xl"></div>
+            <div
+              id="hero-triad-tilt"
+              class="relative flex h-full w-full items-center justify-center transition-transform duration-200 ease-out"
+              style="transform-style: preserve-3d"
+            >
+              <!-- Outer rotating ring -->
+              <svg viewBox="0 0 420 420" class="spin-slow absolute inset-0 h-full w-full">
+                <defs>
+                  <linearGradient id="triad-ring-grad" x1="0" y1="0" x2="420" y2="420">
+                    <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.65" />
+                    <stop offset="50%" stop-color="#2563EB" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#C5CEDA" stop-opacity="0.45" />
+                  </linearGradient>
+                </defs>
+                <circle cx="210" cy="210" r="192" fill="none" stroke="url(#triad-ring-grad)" stroke-width="1.2" stroke-dasharray="6 10" />
+                <circle cx="210" cy="210" r="168" fill="none" stroke="rgba(197, 206, 218, 0.16)" stroke-width="1" />
+              </svg>
+
+              <!-- Counter-rotating orbital nodes -->
+              <svg viewBox="0 0 420 420" class="spin-reverse absolute inset-0 h-full w-full">
+                <circle cx="210" cy="210" r="146" fill="none" stroke="rgba(197, 206, 218, 0.18)" stroke-width="1" />
+                <circle cx="210" cy="64" r="5" fill="#00D4FF" />
+                <circle cx="336" cy="283" r="5" fill="#2563EB" />
+                <circle cx="84" cy="283" r="5" fill="#C5CEDA" />
+              </svg>
+
+              <!-- Primary Triad Mesh -->
+              <svg viewBox="0 0 420 420" class="relative z-10 h-full w-full">
+                <defs>
+                  <linearGradient id="triad-stroke" x1="80" y1="70" x2="340" y2="330" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00D4FF" />
+                    <stop offset="50%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#C5CEDA" />
+                  </linearGradient>
+                </defs>
+                <polygon points="210,56 350,298 70,298" fill="none" stroke="rgba(197, 206, 218, 0.28)" stroke-width="1" />
+                <polygon points="210,72 332,286 210,210" fill="rgba(0, 212, 255, 0.08)" />
+                <polygon points="332,286 88,286 210,210" fill="rgba(37, 99, 235, 0.12)" />
+                <polygon points="88,286 210,72 210,210" fill="rgba(197, 206, 218, 0.05)" />
+                <polygon points="210,72 332,286 88,286" fill="none" stroke="url(#triad-stroke)" stroke-width="2" />
+                <line x1="210" y1="72" x2="210" y2="210" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="332" y1="286" x2="210" y2="210" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="88" y1="286" x2="210" y2="210" stroke="#C5CEDA" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4" />
+                <!-- Vertex Labels -->
+                <circle cx="210" cy="72" r="7" fill="#101B35" stroke="#00D4FF" stroke-width="2.5" />
+                <circle cx="332" cy="286" r="7" fill="#101B35" stroke="#2563EB" stroke-width="2.5" />
+                <circle cx="88" cy="286" r="7" fill="#101B35" stroke="#C5CEDA" stroke-width="2.5" />
+                <!-- Core Node -->
+                <circle cx="210" cy="210" r="24" fill="#101B35" stroke="url(#triad-stroke)" stroke-width="2" />
+                <circle cx="210" cy="210" r="8" fill="#00D4FF" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CORE CAPABILITIES -->
+    <section id="services" class="scroll-mt-20 bg-white py-20 dark:bg-abyss sm:py-24">
+      <div class="container-page">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">
+              Core Capabilities
+            </p>
+            <h2 class="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-midnight dark:text-white sm:text-4xl">
+              Enterprise Architecture Across AI, Software &amp; Cloud
+            </h2>
+          </div>
+          <button
+            id="toggle-all-services-btn"
+            type="button"
+            class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-electric transition-colors hover:text-blue-700 dark:text-cyan-400 dark:hover:text-cyan-300"
+          >
+            <span id="toggle-services-label">View All 8 Service Practices</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Primary 4 Capabilities -->
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <article class="group flex h-full flex-col justify-between rounded-2xl border border-silver/60 bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 hover:shadow-xl dark:border-silver/15 dark:bg-midnight/80 dark:shadow-none dark:hover:border-cyan-400/45">
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-silver/50 bg-softgray text-electric transition-colors group-hover:border-electric group-hover:bg-electric group-hover:text-white dark:border-silver/20 dark:bg-white/5 dark:text-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-midnight">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-bold text-midnight dark:text-white">
+                Artificial Intelligence &amp; ML
+              </h3>
+              <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-silver/85">
+                Custom LLMs, predictive analytics, computer vision, and autonomous workflows engineered with strict privacy and measurable accuracy.
+              </p>
+            </div>
+            <div class="mt-6 pt-2">
+              <button type="button" onclick="openServiceModal('ai-ml')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:text-blue-700 dark:text-cyan-400">
+                Explore Practice &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="group flex h-full flex-col justify-between rounded-2xl border border-silver/60 bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 hover:shadow-xl dark:border-silver/15 dark:bg-midnight/80 dark:shadow-none dark:hover:border-cyan-400/45">
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-silver/50 bg-softgray text-electric transition-colors group-hover:border-electric group-hover:bg-electric group-hover:text-white dark:border-silver/20 dark:bg-white/5 dark:text-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-midnight">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-bold text-midnight dark:text-white">
+                Software Engineering
+              </h3>
+              <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-silver/85">
+                Full-stack web and mobile applications, multi-tenant SaaS platforms, and resilient microservices architectures built for scale.
+              </p>
+            </div>
+            <div class="mt-6 pt-2">
+              <button type="button" onclick="openServiceModal('custom-software')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:text-blue-700 dark:text-cyan-400">
+                Explore Practice &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="group flex h-full flex-col justify-between rounded-2xl border border-silver/60 bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 hover:shadow-xl dark:border-silver/15 dark:bg-midnight/80 dark:shadow-none dark:hover:border-cyan-400/45">
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-silver/50 bg-softgray text-electric transition-colors group-hover:border-electric group-hover:bg-electric group-hover:text-white dark:border-silver/20 dark:bg-white/5 dark:text-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-midnight">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="8" x="2" y="2" rx="2" />
+                  <rect width="20" height="8" x="2" y="14" rx="2" />
+                  <line x1="6" x2="6.01" y1="6" y2="6" />
+                  <line x1="6" x2="6.01" y1="18" y2="18" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-bold text-midnight dark:text-white">
+                Enterprise IT Solutions
+              </h3>
+              <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-silver/85">
+                Cloud migration, DevOps automation, cybersecurity hardening, and incremental legacy modernization without operational disruption.
+              </p>
+            </div>
+            <div class="mt-6 pt-2">
+              <button type="button" onclick="openServiceModal('cloud-it')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:text-blue-700 dark:text-cyan-400">
+                Explore Practice &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="group flex h-full flex-col justify-between rounded-2xl border border-silver/60 bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 hover:shadow-xl dark:border-silver/15 dark:bg-midnight/80 dark:shadow-none dark:hover:border-cyan-400/45">
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-silver/50 bg-softgray text-electric transition-colors group-hover:border-electric group-hover:bg-electric group-hover:text-white dark:border-silver/20 dark:bg-white/5 dark:text-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-midnight">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-bold text-midnight dark:text-white">
+                Digital Innovation
+              </h3>
+              <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-silver/85">
+                Rapid prototyping, product strategy, and executive UI/UX engineering that transform ambitious concepts into market-ready systems.
+              </p>
+            </div>
+            <div class="mt-6 pt-2">
+              <button type="button" onclick="openServiceModal('technology-consulting')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:text-blue-700 dark:text-cyan-400">
+                Explore Practice &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Expandable All 8 Service Practices Drawer -->
+        <div id="all-services-panel" class="mt-8 hidden rounded-2xl border border-silver/50 bg-softgray p-6 dark:border-silver/15 dark:bg-midnight/60 sm:p-8">
+          <div class="mb-6 flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-midnight dark:text-white">
+              Complete 8 Service Practices (/services)
+            </h3>
+            <span class="rounded-full bg-electric/10 px-3 py-1 text-xs font-semibold text-electric dark:bg-cyan-400/10 dark:text-cyan-400">
+              Click any practice for details
+            </span>
+          </div>
+          <div id="all-services-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE POWER OF THREE — ABOUT SECTION (Midnight Navy #101B35) -->
+    <section id="about" class="relative scroll-mt-20 overflow-hidden bg-midnight py-20 text-white sm:py-24">
+      <div class="absolute inset-0 bg-grid-dark bg-[size:36px_36px] opacity-50" aria-hidden="true"></div>
+      <div class="container-page relative z-10">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-400">
+              The Power of Three
+            </p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Three Founders. Three Strengths. One Unified Vision.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-silver">
+              Founded by three technologists uniting applied AI, precision software
+              engineering, and scalable cloud delivery—TRIORRA eliminates silos so
+              complex enterprise systems ship with clarity.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openFoundersModal()"
+            class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-silver/30 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400 hover:text-cyan-400"
+          >
+            Read Our Story &amp; Founders &rarr;
+          </button>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <div class="surface-glass flex h-full flex-col rounded-2xl border border-silver/20 p-7 transition-colors hover:border-cyan-400/50">
+            <div class="flex items-baseline justify-between">
+              <span class="font-display text-2xl font-bold text-cyan-400">01.</span>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-silver/80">AI-First Strategy</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-bold text-white">Intelligence</h3>
+            <p class="mt-3 text-sm leading-relaxed text-silver/90">
+              Applied machine learning, retrieval-augmented generation, and data pipelines designed around verifiable accuracy and enterprise data sovereignty.
+            </p>
+          </div>
+
+          <div class="surface-glass flex h-full flex-col rounded-2xl border border-silver/20 p-7 transition-colors hover:border-cyan-400/50">
+            <div class="flex items-baseline justify-between">
+              <span class="font-display text-2xl font-bold text-cyan-400">02.</span>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-silver/80">Scalable Engineering</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-bold text-white">Precision</h3>
+            <p class="mt-3 text-sm leading-relaxed text-silver/90">
+              Type-safe full-stack codebases, clean PostgreSQL data models, and modular REST APIs built to withstand growing concurrency and compliance demands.
+            </p>
+          </div>
+
+          <div class="surface-glass flex h-full flex-col rounded-2xl border border-silver/20 p-7 transition-colors hover:border-cyan-400/50">
+            <div class="flex items-baseline justify-between">
+              <span class="font-display text-2xl font-bold text-cyan-400">03.</span>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-silver/80">Future-Proof Execution</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-bold text-white">Velocity</h3>
+            <p class="mt-3 text-sm leading-relaxed text-silver/90">
+              Three founding perspectives aligned in parallel—eliminating handoff friction so architectural blueprints become production software rapidly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Metrics Bar -->
+        <div class="mt-10 grid divide-y divide-silver/15 rounded-2xl border border-silver/20 bg-white/[0.03] backdrop-blur-md sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div class="p-6 text-center sm:text-left">
+            <p class="font-display text-xl font-bold text-white">99.9% System Reliability</p>
+            <p class="mt-1 text-xs text-silver/80">High-availability containerized deployment architectures</p>
+          </div>
+          <div class="p-6 text-center sm:text-left">
+            <p class="font-display text-xl font-bold text-cyan-400">Enterprise-Grade Security</p>
+            <p class="mt-1 text-xs text-silver/80">Zero-trust boundaries, RBAC, and private VPC inference</p>
+          </div>
+          <div class="p-6 text-center sm:text-left">
+            <p class="font-display text-xl font-bold text-white">End-to-End Delivery</p>
+            <p class="mt-1 text-xs text-silver/80">From architecture blueprints to production MLOps &amp; scale</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR PROCESS (Light/Abyss 3-Step Timeline) -->
+    <section id="process" class="scroll-mt-20 bg-white py-20 dark:bg-abyss sm:py-24">
+      <div class="container-page">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">Our Process</p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-midnight dark:text-white sm:text-4xl">
+            Disciplined Execution from Blueprint to Scale
+          </h2>
+          <p class="mt-4 text-base text-slate-600 dark:text-silver/85">
+            Three transparent engineering stages engineered to reduce risk and accelerate production readiness.
+          </p>
+        </div>
+
+        <div class="relative mt-14">
+          <div class="absolute left-[16%] right-[16%] top-7 hidden h-px bg-gradient-to-r from-electric/30 via-cyan-400/60 to-electric/30 lg:block" aria-hidden="true"></div>
+          <div class="grid gap-8 lg:grid-cols-3">
+            <div class="relative flex h-full flex-col rounded-2xl border border-silver/50 bg-softgray p-7 dark:border-silver/15 dark:bg-midnight/75">
+              <div class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric font-display text-sm font-bold text-white shadow-sm">01.</div>
+              <h3 class="mt-6 font-display text-xl font-bold text-midnight dark:text-white">Discover &amp; Architect</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/85">
+                Deep technical audits, AI feasibility modeling, security boundary mapping, and complete system blueprints before production engineering begins.
+              </p>
+            </div>
+
+            <div class="relative flex h-full flex-col rounded-2xl border border-silver/50 bg-softgray p-7 dark:border-silver/15 dark:bg-midnight/75">
+              <div class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric font-display text-sm font-bold text-white shadow-sm">02.</div>
+              <h3 class="mt-6 font-display text-xl font-bold text-midnight dark:text-white">Build &amp; Integrate</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/85">
+                Agile engineering sprints, clean maintainable codebases, automated validation, and seamless model and API deployment across your stack.
+              </p>
+            </div>
+
+            <div class="relative flex h-full flex-col rounded-2xl border border-silver/50 bg-softgray p-7 dark:border-silver/15 dark:bg-midnight/75">
+              <div class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric font-display text-sm font-bold text-white shadow-sm">03.</div>
+              <h3 class="mt-6 font-display text-xl font-bold text-midnight dark:text-white">Scale &amp; Optimize</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/85">
+                Continuous telemetry monitoring, MLOps lifecycle tuning, containerized orchestration, and long-term infrastructure evolution.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED SOLUTIONS & PORTFOLIO FILTER -->
+    <section id="solutions" class="scroll-mt-20 border-y border-silver/40 bg-softgray py-20 dark:border-white/[0.08] dark:bg-midnight/60 sm:py-24">
+      <div class="container-page">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">
+              Featured Solutions &amp; Portfolio
+            </p>
+            <h2 class="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-midnight dark:text-white sm:text-4xl">
+              Reference Architectures &amp; Demonstration Outcomes
+            </h2>
+          </div>
+          <!-- Category Filter Pills -->
+          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="projects-grid" class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 6. TECHNOLOGY STACK -->
+    <section id="technologies" class="scroll-mt-20 bg-white py-20 dark:bg-abyss sm:py-24">
+      <div class="container-page">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">
+              Technology Stack (/technologies)
+            </p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-midnight dark:text-white sm:text-4xl">
+              Battle-Tested Open Standards
+            </h2>
+          </div>
+          <div id="tech-tabs" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="tech-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE CONSULTATION / CONTACT SECTION -->
+    <section id="contact" class="scroll-mt-20 border-t border-silver/40 bg-white py-20 dark:border-white/[0.08] dark:bg-abyss sm:py-24">
+      <div class="container-page grid items-start gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">
+            Start a Conversation
+          </p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-midnight dark:text-white sm:text-4xl">
+            Ready to build what&apos;s next?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-silver/85">
+            Share your architectural goals, AI initiative, or software roadmap. Our
+            founding engineers review every inquiry directly.
+          </p>
+
+          <div class="mt-8 space-y-5 rounded-2xl border border-silver/50 bg-softgray p-6 dark:border-silver/15 dark:bg-midnight/80">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-silver/70">Official Email (Placeholder)</p>
+              <p class="mt-0.5 break-all font-mono text-sm text-midnight dark:text-white">contact@triorra-placeholder.example</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-silver/70">Phone Number (Placeholder)</p>
+              <p class="mt-0.5 font-mono text-sm text-midnight dark:text-white">+00 (000) 000-0000 (Placeholder)</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-silver/70">Location</p>
+              <p class="mt-0.5 text-sm text-midnight dark:text-white">Global Remote &amp; Enterprise Engineering Hubs (Placeholder)</p>
+            </div>
+            <div class="border-t border-silver/40 pt-4 text-xs text-slate-600 dark:border-white/10 dark:text-silver/80">
+              &#10003; Direct access to FastAPI &amp; PostgreSQL inquiry persistence (simulated in prototype)
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="rounded-2xl border border-silver/60 bg-white p-6 shadow-card dark:border-silver/15 dark:bg-midnight/80 sm:p-8">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Full Name *</label>
+                <input name="fullName" required minlength="2" placeholder="Alex Mercer" class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Work Email *</label>
+                <input name="email" type="email" required placeholder="alex@enterprise.com" class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Company / Organization</label>
+                <input name="companyName" placeholder="Acme Global Inc." class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Service Required *</label>
+                <select name="serviceRequired" class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white">
+                  <option>Artificial Intelligence &amp; Machine Learning</option>
+                  <option>Custom Software Development</option>
+                  <option>Web Application Development</option>
+                  <option>Mobile Application Development</option>
+                  <option>SaaS Product Development</option>
+                  <option>Business Process Automation</option>
+                  <option>Cloud &amp; IT Solutions</option>
+                  <option>Technology Consulting</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Estimated Project Budget</label>
+              <select name="projectBudget" class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white">
+                <option>Prefer to discuss</option>
+                <option>Under $10,000</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000+</option>
+              </select>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-silver">Project Scope &amp; Goals *</label>
+              <textarea name="message" required minlength="15" rows="4" placeholder="Tell us about your technical objectives, timeline, and system requirements..." class="mt-2 w-full rounded-xl border border-silver/60 bg-softgray px-4 py-3 text-sm text-midnight outline-none focus:border-electric dark:border-silver/20 dark:bg-abyss dark:text-white"></textarea>
+            </div>
+
+            <div id="contact-feedback" class="mt-4 hidden rounded-xl p-3.5 text-sm"></div>
+
+            <button
+              type="submit"
+              class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-blue-500 sm:w-auto"
+            >
+              Submit Inquiry &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-silver/15 bg-midnight text-white">
+    <div class="container-page py-14 lg:py-16">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3">
+            <span class="font-display text-lg font-extrabold tracking-tight text-white">TRIORRA TECHNOLOGIES</span>
+          </div>
+          <p class="mt-4 max-w-sm text-xs font-semibold uppercase tracking-[0.16em] text-cyan-400">
+            Three Minds. One Vision. Infinite Possibilities.
+          </p>
+          <p class="mt-3 max-w-sm text-sm leading-relaxed text-silver/80">
+            Enterprise artificial intelligence, machine learning, and resilient software
+            engineering built by three complementary minds united as one vision.
+          </p>
+          <form id="newsletter-form" class="mt-6 flex max-w-sm gap-2">
+            <input type="email" required placeholder="Engineering Dispatch email" class="w-full rounded-xl border border-silver/25 bg-white/5 px-3.5 py-2 text-xs text-white placeholder-silver/50 outline-none focus:border-cyan-400" />
+            <button type="submit" class="shrink-0 rounded-xl bg-electric px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500">Subscribe</button>
+          </form>
+          <p id="newsletter-feedback" class="mt-2 hidden text-xs text-cyan-400"></p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-widest text-silver">Company</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-silver/80">
+            <li><a href="#about" class="hover:text-cyan-400">About Us</a></li>
+            <li><a href="#solutions" class="hover:text-cyan-400">Solutions &amp; Portfolio</a></li>
+            <li><a href="#process" class="hover:text-cyan-400">Delivery Process</a></li>
+            <li><a href="#contact" class="hover:text-cyan-400">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-widest text-silver">Capabilities</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-silver/80">
+            <li><a href="#services" class="hover:text-cyan-400">Artificial Intelligence &amp; ML</a></li>
+            <li><a href="#services" class="hover:text-cyan-400">Software Engineering</a></li>
+            <li><a href="#services" class="hover:text-cyan-400">Enterprise IT &amp; Cloud</a></li>
+            <li><a href="#technologies" class="hover:text-cyan-400">Technology Stack</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-widest text-silver">Direct Contact</h3>
+          <div class="mt-4 rounded-xl border border-silver/15 bg-white/[0.03] p-3.5 text-xs text-silver/80">
+            <p class="font-semibold text-white">TRIORRA TECHNOLOGIES</p>
+            <p class="mt-1 break-all font-mono text-[11px] text-cyan-400">contact@triorra-placeholder.example</p>
+            <p class="mt-1 text-[11px] text-silver/70">Global Remote &amp; Enterprise Engineering Hubs</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-silver/15 pt-6 text-xs text-silver/70 sm:flex-row sm:items-center">
+        <p>&copy; 2026 TRIORRA TECHNOLOGIES. All rights reserved.</p>
+        <p class="uppercase tracking-wider text-silver/60">Three Minds. One Vision. Infinite Possibilities.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL (Service / Project Blueprint / Founders) -->
+  <div id="detail-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-abyss/80 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-silver/25 bg-white p-6 text-midnight shadow-2xl dark:bg-midnight dark:text-white sm:p-8">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute right-4 top-4 rounded-lg border border-silver/30 px-2.5 py-1 text-xs font-semibold hover:border-cyan-400"
+      >
+        ESC / Close
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA MIRRORING src/lib/data/* ---
+    const SERVICES = [
+      {
+        id: "ai-ml",
+        title: "Artificial Intelligence & Machine Learning",
+        short: "Production ML pipelines, RAG, private LLMs with Ollama, and FastAPI inference.",
+        overview: "We design and deploy practical AI systems grounded in measurable accuracy, data privacy, and clean MLOps engineering.",
+        capabilities: [
+          "Custom supervised and unsupervised machine learning model development",
+          "Retrieval-Augmented Generation (RAG) and private LLM orchestration with Ollama",
+          "Natural language processing, document intelligence, and semantic search",
+          "Computer vision pipelines and automated anomaly detection",
+        ],
+        technologies: ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Ollama", "FastAPI", "PostgreSQL"],
+      },
+      {
+        id: "custom-software",
+        title: "Custom Software Development",
+        short: "Domain-driven backend systems, modular REST/GraphQL APIs, and legacy modernization.",
+        overview: "When off-the-shelf tools force compromises, we engineer bespoke software tailored to your exact domain logic and security posture.",
+        capabilities: [
+          "Domain-driven backend systems and modular REST / GraphQL APIs",
+          "Legacy system modernization and incremental database migration",
+          "Role-based access control, audit logging, and secure authentication",
+        ],
+        technologies: ["Python", "FastAPI", "Node.js", "TypeScript", "PostgreSQL", "Docker"],
+      },
+      {
+        id: "web-development",
+        title: "Web Application Development",
+        short: "High-performance, accessible Next.js, React, and TypeScript enterprise portals.",
+        overview: "We build fast, accessible, search-optimized web applications—from executive corporate presences to complex interactive dashboards.",
+        capabilities: [
+          "Server-rendered and static Next.js applications with TypeScript",
+          "Component design systems using Tailwind CSS and WAI-ARIA patterns",
+          "Core Web Vitals optimization and technical SEO",
+        ],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+      },
+      {
+        id: "mobile-development",
+        title: "Mobile Application Development",
+        short: "Responsive iOS and Android apps with offline-ready state and seamless sync.",
+        overview: "We craft mobile experiences that feel native, responsive, and dependable across variable network environments.",
+        capabilities: [
+          "Cross-platform iOS and Android application architecture",
+          "Offline-tolerant data caching and real-time push notifications",
+        ],
+        technologies: ["React", "TypeScript", "Node.js", "FastAPI", "PostgreSQL", "MongoDB"],
+      },
+      {
+        id: "saas-development",
+        title: "SaaS Product Development",
+        short: "Multi-tenant cloud software with RBAC, usage metering, and tenant isolation.",
+        overview: "From early-stage product architecture to scalable multi-tenant SaaS platforms built for reliability and growth.",
+        capabilities: [
+          "Multi-tenant database design and organization-level access isolation",
+          "Subscription lifecycle, entitlement gating, and usage analytics",
+        ],
+        technologies: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "TypeScript", "Docker"],
+      },
+      {
+        id: "automation",
+        title: "Business Process Automation",
+        short: "Event-driven workflows, document pipelines, and AI-assisted triage.",
+        overview: "We replace error-prone manual handoffs across operations and intake with resilient automated pipelines.",
+        capabilities: [
+          "Event-driven integrations across CRMs, databases, and internal tools",
+          "Automated document parsing, validation, and ETL pipelines",
+        ],
+        technologies: ["Python", "FastAPI", "PostgreSQL", "Ollama", "Docker"],
+      },
+      {
+        id: "cloud-it",
+        title: "Cloud & IT Solutions",
+        short: "Docker, Kubernetes, CI/CD automation, high availability, and security hardening.",
+        overview: "We architect, containerize, and secure cloud infrastructure so your applications stay fast, observable, and resilient.",
+        capabilities: [
+          "Containerized deployments with Docker, Kubernetes, and reproducible IaC",
+          "CI/CD pipeline automation, zero-downtime releases, and observability",
+        ],
+        technologies: ["Docker", "Kubernetes", "PostgreSQL", "Nginx", "GitHub Actions", "Linux"],
+      },
+      {
+        id: "technology-consulting",
+        title: "Technology Consulting",
+        short: "Strategic engineering advisory, AI readiness audits, and architecture reviews.",
+        overview: "Three distinct engineering perspectives converge to help leadership teams make sound build-vs-buy and AI adoption decisions.",
+        capabilities: [
+          "Technical architecture audits and scalability bottleneck assessments",
+          "AI readiness evaluation and practical implementation roadmaps",
+        ],
+        technologies: ["Architecture", "AI Strategy", "Security", "Cloud Planning"],
+      },
+    ];
+
+    const PROJECTS = [
+      {
+        slug: "trionode-ai-knowledge-engine",
+        title: "TrioNode — Private Enterprise Knowledge Engine",
+        category: "AI & ML",
+        outcome: "100% Private VPC Retrieval",
+        summary: "Demonstration architecture for private document indexing, citation-grounded LLM Q&A, and role-scoped semantic retrieval.",
+        description: "An internal reference implementation showcasing how organizations can query technical manuals, policies, and engineering specs using local Ollama models and vector-indexed PostgreSQL without sending proprietary data to external APIs.",
+        highlights: [
+          "Document ingestion pipeline with semantic chunking and metadata tagging",
+          "FastAPI inference gateway with streaming responses and source citations",
+          "Role-aware retrieval filters backed by PostgreSQL",
+        ],
+        technologies: ["Python", "FastAPI", "Ollama", "PyTorch", "PostgreSQL", "Next.js"],
+      },
+      {
+        slug: "vectra-saas-control-plane",
+        title: "Vectra — Multi-Tenant SaaS Control Plane",
+        category: "SaaS & Cloud",
+        outcome: "99.9% Uptime Architecture",
+        summary: "Demonstration B2B SaaS foundation featuring workspace isolation, RBAC permissions, audit trails, and usage telemetry.",
+        description: "A production-style SaaS starter blueprint built to accelerate B2B software launches. Demonstrates clean tenant isolation, granular team roles, API key lifecycle management, and real-time operational health monitoring.",
+        highlights: [
+          "Strict tenant-scoped data access patterns in PostgreSQL",
+          "Modular Next.js App Router dashboard with dark/light UI tokens",
+          "Containerized deployment topology via Docker Compose",
+        ],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Docker"],
+      },
+      {
+        slug: "aether-analytics-web-portal",
+        title: "Aether — Executive Operations Web Portal",
+        category: "Web Engineering",
+        outcome: "Sub-Second UI Transitions",
+        summary: "Demonstration web application uniting real-time KPI monitoring, responsive filtering, and accessible data tables.",
+        description: "A high-contrast, responsive web platform designed for operational teams that require instant visibility across distributed services.",
+        highlights: [
+          "Server-rendered initial views paired with smooth client transitions",
+          "Accessible keyboard-first filtering and responsive grid architecture",
+        ],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+      },
+      {
+        slug: "pulsefield-mobile-companion",
+        title: "PulseField — Offline-First Field Operations App",
+        category: "Mobile",
+        outcome: "Zero Data Loss Offline",
+        summary: "Demonstration mobile workflow concept enabling field inspections, media capture, and reliable background sync.",
+        description: "Designed for distributed engineering and inspection teams working in low-connectivity environments with deterministic conflict resolution.",
+        highlights: [
+          "Local-first queue architecture for zero data loss offline",
+          "Lightweight FastAPI sync endpoints with idempotent batch uploads",
+        ],
+        technologies: ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "MongoDB"],
+      },
+      {
+        slug: "synapse-process-orchestrator",
+        title: "Synapse — Intelligent Workflow Orchestrator",
+        category: "Automation",
+        outcome: "Automated Triage & ETL",
+        summary: "Demonstration automation hub connecting webhook events, validation rules, AI classification, and ERP updates.",
+        description: "An internal engineering prototype illustrating how repetitive intake, triage, and reporting processes can be automated with deterministic validation plus ML classification.",
+        highlights: [
+          "Event-driven Python workers with retry policies and dead-letter queues",
+          "Scikit-learn classification for routing incoming service requests",
+        ],
+        technologies: ["Python", "FastAPI", "Scikit-learn", "PostgreSQL", "Docker", "Next.js"],
+      },
+      {
+        slug: "lumina-predictive-qa-lab",
+        title: "Lumina — Predictive Anomaly & Quality Lab",
+        category: "AI & ML",
+        outcome: "42% Faster Forecast Cycle",
+        summary: "Demonstration ML telemetry sandbox for time-series anomaly scoring and proactive operational alerting.",
+        description: "Combines classical statistical baselines with deep learning sequence models to surface early drift before service degradation occurs.",
+        highlights: [
+          "Feature engineering pipeline for streaming sensor and log metrics",
+          "Explainable feature-contribution summaries for engineering operators",
+        ],
+        technologies: ["Python", "PyTorch", "Scikit-learn", "FastAPI", "PostgreSQL"],
+      },
+    ];
+
+    const TECH_STACK = {
+      Frontend: [
+        { name: "React", role: "Component UI Architecture" },
+        { name: "Next.js", role: "Full-Stack Web Framework" },
+        { name: "TypeScript", role: "Type-Safe Engineering" },
+        { name: "Tailwind CSS", role: "Design System Styling" },
+      ],
+      Backend: [
+        { name: "Python", role: "Core Services & Data Pipelines" },
+        { name: "FastAPI", role: "High-Performance REST Framework" },
+        { name: "Node.js", role: "Event-Driven Runtime" },
+        { name: "PHP", role: "Enterprise Web Modernization" },
+      ],
+      "AI & ML": [
+        { name: "PyTorch", role: "Deep Learning Research & Production" },
+        { name: "TensorFlow", role: "Scalable Neural Deployment" },
+        { name: "Scikit-learn", role: "Classical Machine Learning" },
+        { name: "Ollama", role: "Private Local LLM Inference" },
+      ],
+      Databases: [
+        { name: "PostgreSQL", role: "Primary Relational & Vector DB" },
+        { name: "Redis", role: "In-Memory Cache & Queues" },
+        { name: "MongoDB", role: "Document Data Platform" },
+        { name: "MySQL", role: "Structured Web Storage" },
+      ],
+    };
+
+    // --- THEME TOGGLE ---
+    const htmlEl = document.documentElement;
+    const sunIcon = document.getElementById("icon-sun");
+    const moonIcon = document.getElementById("icon-moon");
+
+    function syncThemeIcons() {
+      const isDark = htmlEl.classList.contains("dark");
+      if (sunIcon && moonIcon) {
+        sunIcon.classList.toggle("hidden", !isDark);
+        moonIcon.classList.toggle("hidden", isDark);
+      }
+    }
+
+    function toggleTheme() {
+      htmlEl.classList.toggle("dark");
+      syncThemeIcons();
+    }
+
+    document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+    document.getElementById("theme-toggle-mobile")?.addEventListener("click", toggleTheme);
+    syncThemeIcons();
+
+    // --- MOBILE MENU ---
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    mobileBtn?.addEventListener("click", () => mobileDrawer?.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-link").forEach((el) =>
+      el.addEventListener("click", () => mobileDrawer?.classList.add("hidden"))
+    );
+
+    // --- HERO 3D TRIAD TILT ---
+    const triadStage = document.getElementById("hero-triad-stage");
+    const triadTilt = document.getElementById("hero-triad-tilt");
+    triadStage?.addEventListener("mousemove", (e) => {
+      const rect = triadStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      if (triadTilt) {
+        triadTilt.style.transform = `rotateX(${(-ny * 16).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg)`;
+      }
+    });
+    triadStage?.addEventListener("mouseleave", () => {
+      if (triadTilt) triadTilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    // --- ALL 8 SERVICES TOGGLE ---
+    const allServicesPanel = document.getElementById("all-services-panel");
+    const allServicesGrid = document.getElementById("all-services-grid");
+    const toggleServicesBtn = document.getElementById("toggle-all-services-btn");
+    const toggleServicesLabel = document.getElementById("toggle-services-label");
+
+    if (allServicesGrid) {
+      allServicesGrid.innerHTML = SERVICES.map(
+        (s) => `
+          <button type="button" onclick="openServiceModal('${s.id}')" class="rounded-xl border border-silver/50 bg-white p-4 text-left transition-all hover:border-electric dark:border-silver/15 dark:bg-abyss dark:hover:border-cyan-400">
+            <p class="font-display text-sm font-bold text-midnight dark:text-white">${s.title}</p>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-silver/80">${s.short}</p>
+          </button>
+        `
+      ).join("");
+    }
+
+    toggleServicesBtn?.addEventListener("click", () => {
+      const hidden = allServicesPanel?.classList.toggle("hidden");
+      if (toggleServicesLabel) {
+        toggleServicesLabel.textContent = hidden
+          ? "View All 8 Service Practices"
+          : "Hide Full Service Directory";
+      }
+    });
+
+    // --- PORTFOLIO FILTERING ---
+    const categories = ["All", "AI & ML", "SaaS & Cloud", "Web Engineering", "Mobile", "Automation"];
+    let activeCategory = "All";
+    const filterContainer = document.getElementById("project-filters");
+    const projectsGrid = document.getElementById("projects-grid");
+
+    function renderFilters() {
+      if (!filterContainer) return;
+      filterContainer.innerHTML = categories
+        .map(
+          (cat) => `
+            <button type="button" onclick="setProjectCategory('${cat}')" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              activeCategory === cat
+                ? "bg-electric text-white"
+                : "border border-silver/50 bg-white text-slate-700 hover:border-electric dark:border-silver/20 dark:bg-midnight dark:text-silver"
+            }">${cat}</button>
+          `
+        )
+        .join("");
+    }
+
+    function renderProjects() {
+      if (!projectsGrid) return;
+      const items = activeCategory === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === activeCategory);
+      projectsGrid.innerHTML = items
+        .map(
+          (p) => `
+            <article class="flex h-full flex-col justify-between rounded-2xl border border-silver/60 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 dark:border-silver/15 dark:bg-midnight dark:shadow-none dark:hover:border-cyan-400/50">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-electric/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-electric dark:bg-cyan-400/10 dark:text-cyan-400">${p.category}</span>
+                  <span class="text-[11px] font-medium text-slate-500 dark:text-silver/70">Reference Blueprint</span>
+                </div>
+                <h3 class="mt-5 font-display text-xl font-bold text-midnight dark:text-white">${p.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/85">${p.summary}</p>
+              </div>
+              <div class="mt-6 border-t border-silver/40 pt-5 dark:border-white/10">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-silver/70">Target Outcome</p>
+                <p class="mt-1 font-display text-lg font-bold text-electric dark:text-cyan-400">${p.outcome}</p>
+                <button type="button" onclick="openProjectModal('${p.slug}')" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-midnight hover:text-electric dark:text-white dark:hover:text-cyan-400">
+                  Inspect Blueprint &rarr;
+                </button>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    window.setProjectCategory = (cat) => {
+      activeCategory = cat;
+      renderFilters();
+      renderProjects();
+    };
+    renderFilters();
+    renderProjects();
+
+    // --- TECH STACK TABS ---
+    let activeTechTab = "Frontend";
+    const techTabsEl = document.getElementById("tech-tabs");
+    const techGridEl = document.getElementById("tech-grid");
+
+    function renderTech() {
+      if (techTabsEl) {
+        techTabsEl.innerHTML = Object.keys(TECH_STACK)
+          .map(
+            (tab) => `
+              <button type="button" onclick="setTechTab('${tab}')" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                activeTechTab === tab
+                  ? "bg-electric text-white"
+                  : "border border-silver/50 bg-softgray text-slate-700 hover:border-electric dark:border-silver/20 dark:bg-midnight dark:text-silver"
+              }">${tab}</button>
+            `
+          )
+          .join("");
+      }
+      if (techGridEl) {
+        techGridEl.innerHTML = TECH_STACK[activeTechTab]
+          .map(
+            (item) => `
+              <div class="rounded-2xl border border-silver/50 bg-softgray p-5 dark:border-silver/15 dark:bg-midnight/80">
+                <p class="font-display text-base font-bold text-midnight dark:text-white">${item.name}</p>
+                <p class="mt-1 text-xs font-medium text-electric dark:text-cyan-400">${item.role}</p>
+              </div>
+            `
+          )
+          .join("");
+      }
+    }
+    window.setTechTab = (tab) => {
+      activeTechTab = tab;
+      renderTech();
+    };
+    renderTech();
+
+    // --- MODALS ---
+    const modal = document.getElementById("detail-modal");
+    const modalBody = document.getElementById("modal-body");
+
+    function showModal(html) {
+      if (!modal || !modalBody) return;
+      modalBody.innerHTML = html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("modal-close-btn")?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    window.openServiceModal = (id) => {
+      const s = SERVICES.find((x) => x.id === id);
+      if (!s) return;
+      showModal(`
+        <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">Service Practice</p>
+        <h3 class="mt-2 font-display text-2xl font-bold">${s.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/90">${s.overview}</p>
+        <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-silver/70">Core Capabilities</h4>
+        <ul class="mt-2 space-y-1.5 text-sm text-slate-700 dark:text-silver">
+          ${s.capabilities.map((c) => `<li>&#10003; ${c}</li>`).join("")}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-2">
+          ${s.technologies.map((t) => `<span class="rounded-full bg-electric/10 px-3 py-1 text-xs font-semibold text-electric dark:bg-cyan-400/10 dark:text-cyan-400">${t}</span>`).join("")}
+        </div>
+      `);
+    };
+
+    window.openProjectModal = (slug) => {
+      const p = PROJECTS.find((x) => x.slug === slug);
+      if (!p) return;
+      showModal(`
+        <span class="rounded-full bg-electric/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-electric dark:bg-cyan-400/10 dark:text-cyan-400">${p.category}</span>
+        <h3 class="mt-3 font-display text-2xl font-bold">${p.title}</h3>
+        <p class="mt-2 text-sm font-semibold text-electric dark:text-cyan-400">Outcome: ${p.outcome}</p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/90">${p.description}</p>
+        <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-silver/70">Architecture Highlights</h4>
+        <ul class="mt-2 space-y-1.5 text-sm text-slate-700 dark:text-silver">
+          ${p.highlights.map((h) => `<li>&#10003; ${h}</li>`).join("")}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-2">
+          ${p.technologies.map((t) => `<span class="rounded-full border border-silver/30 px-3 py-1 text-xs font-medium">${t}</span>`).join("")}
+        </div>
+      `);
+    };
+
+    window.openFoundersModal = () => {
+      showModal(`
+        <p class="text-xs font-semibold uppercase tracking-widest text-electric dark:text-cyan-400">About TRIORRA TECHNOLOGIES</p>
+        <h3 class="mt-2 font-display text-2xl font-bold">Three Minds. One Vision.</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-silver/90">
+          TRIORRA TECHNOLOGIES was founded on a straightforward conviction: complex technology problems are solved best when distinct disciplines operate as a single mind.
+        </p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-silver/30 p-3.5">
+            <p class="text-[11px] font-semibold uppercase text-cyan-400">Mind I</p>
+            <p class="mt-1 font-display text-sm font-bold">Intelligence &amp; Systems</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-silver/80">Principal Systems &amp; AI Architect</p>
+          </div>
+          <div class="rounded-xl border border-silver/30 p-3.5">
+            <p class="text-[11px] font-semibold uppercase text-cyan-400">Mind II</p>
+            <p class="mt-1 font-display text-sm font-bold">Product &amp; Experience</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-silver/80">Head of Product Engineering</p>
+          </div>
+          <div class="rounded-xl border border-silver/30 p-3.5">
+            <p class="text-[11px] font-semibold uppercase text-cyan-400">Mind III</p>
+            <p class="mt-1 font-display text-sm font-bold">Scale &amp; Automation</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-silver/80">Cloud &amp; Automation Lead</p>
+          </div>
+        </div>
+      `);
+    };
+
+    // --- CONTACT & NEWSLETTER FORMS (PROTOTYPE SIMULATION) ---
+    const contactForm = document.getElementById("contact-form");
+    const contactFeedback = document.getElementById("contact-feedback");
+    contactForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!contactFeedback) return;
+      const data = new FormData(contactForm);
+      contactFeedback.className = "mt-4 rounded-xl border border-cyan-400/40 bg-cyan-400/10 p-3.5 text-sm text-midnight dark:text-cyan-300";
+      contactFeedback.textContent = `Prototype Confirmation: Inquiry received for "${data.get("serviceRequired")}" from ${data.get("fullName")}. (In production, this posts to /api/contact -> FastAPI + PostgreSQL.)`;
+      contactFeedback.classList.remove("hidden");
+      contactForm.reset();
+    });
+
+    const newsletterForm = document.getElementById("newsletter-form");
+    const newsletterFeedback = document.getElementById("newsletter-feedback");
+    newsletterForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!newsletterFeedback) return;
+      newsletterFeedback.textContent = "Subscribed to Engineering Dispatch (prototype preview).";
+      newsletterFeedback.classList.remove("hidden");
+      newsletterForm.reset();
+    });
+  </script>
+</body>
+</html>
